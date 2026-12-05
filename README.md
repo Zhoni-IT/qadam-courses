@@ -18,9 +18,11 @@
 
 ## Жылдам іске қосу
 
-Терминалда архивтен ашылған `course-platform` папкасына кіріңіз. Docker Desktop ашық болсын. Төмендегі командалар macOS zsh қабығында орындалады.
+Docker Desktop-ты ашыңыз. GitHub репозиторийін Mac-та терминалдан жүктеп, жоба түбіріне кіріңіз. Төмендегі командалар macOS zsh қабығында орындалады.
 
 ```zsh
+git clone https://github.com/Zhoni-IT/qadam-courses.git
+cd qadam-courses
 uname -m
 docker compose version
 cp -n .env.example .env
@@ -136,7 +138,7 @@ docker compose run --rm --build -p 127.0.0.1:3011:3011 tests node tests/fixture.
 | Сыртқы API | `GET /api/courses/1/price/USD` Frankfurter бағамы бойынша курс бағасын түрлендіреді. USD, EUR және GBP қолданылады. Таймаут — 3500 мс, баға кэші — 5 минут. Қолжетімсіз провайдер кезінде API 503 қайтарады. [Интеграция коды](src/integration.js) |
 | Swagger және OpenAPI | `/api-docs/` әр маршруттың сұраныс, жауап және рұқсат үлгілерін көрсетеді. **Authorize** арқылы JWT енгізіп, `GET /api/profile` орындауға болады. [OpenAPI JSON](docs/openapi.json) |
 | Postman және тесттер | Папкалар №9 → №10 → №7 → №8 → СӨЖ №2 ретімен орындалады. Жинақ 59 сұраныс пен 121 тексеруден өтті. Node жиынтығында 20 тест өтті. [Collection](postman/Qadam.postman_collection.json) · [Environment](postman/Qadam.local.postman_environment.json) · [Дәлелдер](docs/evidence/README_KZ.md) |
-| Орналастыру | API, SQLite, MySQL және MongoDB Compose арқылы көтеріліп, `docker compose down` және қайта іске қосудан кейін деректердің сақталуы тексерілді. Railway-ге арналған конфигурация мен жариялау қадамдары дайын. [Орналастыру нұсқаулығы](docs/DEPLOYMENT_KZ.md) |
+| Орналастыру | API, SQLite, MySQL және MongoDB Compose арқылы көтеріліп, `docker compose down` және қайта іске қосудан кейін деректердің сақталуы тексерілді. Код осы GitHub репозиторийінде. Railway-ге арналған конфигурация мен жариялау қадамдары дайын, веб-қызметтің қоғамдық URL-і үшін Railway-де deploy жасау қажет. [Орналастыру нұсқаулығы](docs/DEPLOYMENT_KZ.md) |
 | Есеп және қорғау | СӨЖ №2 есебінде нақты API нәтижелері мен Postman скриншоттары берілген. [PDF есеп](docs/SOZH2_Report_KZ.pdf) · [Бес қорғау сценарийі](docs/DEFENSE_KZ.md) |
 
 Нақты интеграцияда 2026 жылғы 4 желтоқсанда Frankfurter бағамы бойынша **15 000 ₸ → 32,78 USD** шықты. Бөлек тест әдейі жасалған таймаутта `503 FX_UNAVAILABLE` қайтатынын растады. [Нақты провайдер жауабы](docs/evidence/frankfurter-provider.json) · [Платформаның API жауабы](docs/evidence/frankfurter-compose.json)
@@ -184,7 +186,7 @@ docker compose exec api npm run mysql:single
 | №10 | Customer өз дерегін ғана басқарады | `routes/api.js` → `owns`, `accountRows` | Екі customer арқылы тізім, PUT/DELETE және progress | Өзінікі 200, бөтен жазбаға 403 | Node және Postman арқылы расталды |
 | СӨЖ №2 | `/auth/*`, JWT, RBAC және сыртқы HTTP сервисі | `src/auth.js`, `routes/api.js`, `src/integration.js` | Login, профиль, KZT бағамы, таймаут имитациясы | 200 нақты бағам; 503 имитация | Frankfurter KZT → USD қайтарды; таймаут тесті өтті |
 | СӨЖ №2 | Swagger/OpenAPI және Postman | `src/openapi.js`, `docs/openapi.json`, `postman/*.json` | Swagger Authorize → профиль, Postman жинағы | 200, қойылған тексерулер өтеді | Swagger Bearer 200; Newman 59/59, 121/121 |
-| СӨЖ №2 | GitHub, орналастыру, env, сыртқы тексеру | `railway.toml`, `docs/DEPLOYMENT_KZ.md`, `Dockerfile` | GitHub → Railway → /health, каталог, login, профиль, Swagger | Қоғамдық URL және сыртқы тест нәтижелері | Жариялау үшін жарамды GitHub/Railway аккаунты қажет |
+| СӨЖ №2 | GitHub, орналастыру, env, сыртқы тексеру | `railway.toml`, `docs/DEPLOYMENT_KZ.md`, `Dockerfile` | GitHub → Railway → /health, каталог, login, профиль, Swagger | Қоғамдық URL және сыртқы тест нәтижелері | Бастапқы код GitHub-та жарияланды. Railway URL-і деплойдан кейін тексеріледі. |
 | СӨЖ №2 | README, PDF есеп, қорғау | `README.md`, `docs/SOZH2_Report_KZ.pdf`, `docs/DEFENSE_KZ.md` | Файлдарды ашу | Қазақша есеп және бес қорғау сценарийі | PDF беттері, қаріптер, суреттер және кестелер тексерілді |
 
 №7 PDF-інің екі беті көрініс бойынша тексерілді. Тарау сілтемелері MongoDB, mysql2 және Sequelize болып бөлінеді. №8 кестесі және №9–10 біріктірілген PDF-тегі он сценарий жеке тексерілді. Үш дәрістегі драйвер мен ORM, үш қабатты валидация және JWT/RBAC түсіндірмелері код пен қорғау материалдарында қолданылды.
